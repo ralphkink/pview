@@ -31,7 +31,7 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 RUN npm install -g @angular/cli
 
 # Create app directories
-RUN mkdir -p /app/data /mnt /app/web
+RUN mkdir -p /app/data /mnt
 
 WORKDIR /app
 
