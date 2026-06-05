@@ -13,7 +13,7 @@ export interface Masterfolder {
   providedIn: 'root'
 })
 export class MasterfolderService {
-  private apiUrl = 'http://localhost:3000/api/masterfolders';
+  private apiUrl = 'http://localhost:3001/api/masterfolders';
 
   constructor(private http: HttpClient) { }
 

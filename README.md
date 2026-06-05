@@ -10,7 +10,7 @@ A web application for managing master folders with a SQLite backend.
 - Eenter the container with enter.sh
 - In /app dir, clone the repo again (after gh auth login)
 - Obviously the docker files are not needed inside the container, they are there just to keep everything in one repo
-- After first entering the container, move smbcredentials.example to smbcredentials and add the real credentials.
+- After first entering the container, move smbcredentials.example to /app/smbcredentials and add the real credentials.
 - Restart the container to mount the smb share
 
 
@@ -68,7 +68,7 @@ npm install
 ```bash
 cd /app
 npm start
-# Server runs on http://localhost:3000
+# Server runs on http://localhost:3001
 ```
 
 2. In another terminal, start the Angular development server:

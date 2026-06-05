@@ -38,6 +38,6 @@ WORKDIR /app
 CMD sh -c "\
     mkdir -p /mnt /app/data && \
     mount -t cifs //192.168.1.10/tumblr$ /mnt \
-      -o credentials=/app/web/smbcredentials,iocharset=utf8,vers=3.0 || \
+      -o credentials=/app/smbcredentials,iocharset=utf8,vers=3.0 || \
       echo 'SMB mount failed. Container still started.' && \
     exec bash"
