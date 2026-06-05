@@ -1,0 +1,23 @@
+# Angular CLI node_modules and build outputs
+node_modules/
+dist/
+out-tsc/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build outputs
+/tmp
+/build

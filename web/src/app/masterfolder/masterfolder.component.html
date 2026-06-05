@@ -1,0 +1,98 @@
+<div class="masterfolder-container">
+  <div class="header">
+    <h2>Master Folders</h2>
+    <button class="btn btn-secondary" (click)="goHome()">Back to Home</button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <!-- Add New Master Folder Form -->
+  <div class="form-section">
+    <h3>Add New Master Folder</h3>
+    <form (ngSubmit)="addMasterfolder()" class="form">
+      <div class="form-group">
+        <label for="newPath">Path:</label>
+        <input 
+          id="newPath" 
+          type="text" 
+          [(ngModel)]="newMasterfolder.path" 
+          name="newPath"
+          placeholder="e.g., /mnt/share/folder"
+          [disabled]="loading"
+        />
+      </div>
+      <div class="form-group">
+        <label for="newName">Name:</label>
+        <input 
+          id="newName" 
+          type="text" 
+          [(ngModel)]="newMasterfolder.name" 
+          name="newName"
+          placeholder="e.g., My Folder"
+          [disabled]="loading"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Adding...' : 'Add Master Folder' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Master Folders List -->
+  <div class="list-section">
+    <h3>Existing Master Folders</h3>
+    <div *ngIf="loading && masterfolders.length === 0" class="loading">
+      Loading...
+    </div>
+    <div *ngIf="masterfolders.length === 0 && !loading" class="empty-message">
+      No master folders yet. Add one to get started!
+    </div>
+    <div *ngFor="let folder of masterfolders" class="folder-card">
+      <div *ngIf="editingId === folder.id" class="edit-form">
+        <div class="form-group">
+          <label>Path:</label>
+          <input 
+            type="text" 
+            [(ngModel)]="editingData.path"
+            [disabled]="loading"
+          />
+        </div>
+        <div class="form-group">
+          <label>Name:</label>
+          <input 
+            type="text" 
+            [(ngModel)]="editingData.name"
+            [disabled]="loading"
+          />
+        </div>
+        <div class="button-group">
+          <button class="btn btn-success" (click)="saveEdit()" [disabled]="loading">
+            {{ loading ? 'Saving...' : 'Save' }}
+          </button>
+          <button class="btn btn-secondary" (click)="cancelEdit()" [disabled]="loading">
+            Cancel
+          </button>
+        </div>
+      </div>
+      <div *ngIf="editingId !== folder.id" class="folder-info">
+        <div class="folder-name">{{ folder.name }}</div>
+        <div class="folder-path">{{ folder.path }}</div>
+        <div class="folder-date">Added: {{ folder.created_at | date:'short' }}</div>
+        <div class="button-group">
+          <button class="btn btn-warning" (click)="startEdit(folder)" [disabled]="loading">
+            Edit
+          </button>
+          <button class="btn btn-danger" (click)="deleteMasterfolder(folder.id)" [disabled]="loading">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

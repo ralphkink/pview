@@ -1,0 +1,19 @@
+services:
+  pview:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pview:latest
+    container_name: pview
+    privileged: true
+    ports:
+      - "4200:4200"
+      - "3001:3001"
+    volumes:
+      - pview_app:/app/web
+    stdin_open: true
+    tty: true
+
+volumes:
+  pview_app:
+    name: pview_app
